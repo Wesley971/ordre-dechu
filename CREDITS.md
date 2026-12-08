@@ -81,7 +81,7 @@ Les images générées par IA peuvent ne pas être protégées par le droit d'au
 
 - Les références sont gardées hors du dépôt, dans le labo du projet ; elles ont été validées le 28/10/2026.
 - Le script les a réduites en pixel art : fond transparent, palette limitée, contour d'un pixel, tournées vers la gauche. Seules la peau et les cheveux des Hésiums ont été ramenés vers la palette des personnages.
-- Aucune retouche pixel par pixel : les sprites ont été validés tels quels le 02/11/2026.
+- Les sprites ont été validés tels quels le 02/11/2026. Une seule retouche pixel par pixel depuis : l'œil de Vahn, agrandi de 1 à 4 pixels dans sa teinte, bordé d'un ton plus sombre, par un script du labo (`tools/recolor-vahn-eyes.mjs`, MAE-127, 08/12/2026).
 - Aucun sprite CraftPix n'a été montré à l'IA.
 
 ### Écho de Maelor
