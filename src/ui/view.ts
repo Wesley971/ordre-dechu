@@ -474,6 +474,7 @@ export function effectSound(effect: Effect, ability: Ability): SoundName {
   if (effect.type === "none") return "error";
   if (effect.type === "mp")   return "item";
   if (effect.type === "heal" || effect.type === "revive") return "heal";
+  if (ability.sound) return ability.sound;
   if (ability.element) return ability.element;
   if (ability.kind !== "physical") return "magic";
   return effect.crit ? "crit" : "hit";

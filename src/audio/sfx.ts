@@ -103,6 +103,9 @@ export const Sfx: SfxPlayer = {
   },
 };
 
+// Souffle de bruit grave : le feu des sorts de Corvin, et la Nuée de cendre du Dragon, qui n'a pas d'élément (MAE-128)
+const breath = (s: SfxPlayer) => s.noise(0.45, { volume: 0.16, cutoff: 900 });
+
 const SOUNDS = {
   cursor:    s => s.tone(1320, 0.04, { volume: 0.03 }),
   confirm:   s => { s.tone(990, 0.05, { volume: 0.04 }); s.tone(1480, 0.07, { volume: 0.04, delay: 0.05 }); },
@@ -112,7 +115,8 @@ const SOUNDS = {
   hit:       s => s.noise(0.12, { cutoff: 1800 }),
   crit:      s => { s.noise(0.25, { volume: 0.2, cutoff: 3000 }); s.tone(110, 0.25, { volume: 0.08 }); },
   miss:      s => s.tone(500, 0.1, { type: "triangle", volume: 0.04, slideTo: 900 }),
-  fire:      s => s.noise(0.45, { volume: 0.16, cutoff: 900 }),
+  fire:      breath,
+  ash:       breath,
   ice:       s => s.arpeggio([2093, 2637, 3136, 2637], 0.04, { type: "triangle", volume: 0.03 }),
   thunder:   s => { s.noise(0.3, { volume: 0.2, cutoff: 6000 }); s.tone(80, 0.3, { type: "sawtooth", volume: 0.06 }); },
   magic:     s => s.tone(300, 0.3, { type: "sine", volume: 0.06, slideTo: 1200 }),

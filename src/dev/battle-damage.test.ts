@@ -184,4 +184,9 @@ describe("dégâts magiques", () => {
     // Nuée de cendre du Dragon : puissance 34 + Souffle 26 × 2 = 86, moins la Résistance 6 de Maelor
     expectDamage(computeEffect(makeEnemy("vahn"), ENEMY_SKILLS.ashCloud, maelor()), 86 - 6);
   });
+
+  it("n'ont pas d'élément pour la Nuée de cendre, qui déclare son propre son (MAE-128)", () => {
+    expect(ENEMY_SKILLS.ashCloud).not.toHaveProperty("element");
+    expect(ENEMY_SKILLS.ashCloud.sound).toBe("ash");
+  });
 });
