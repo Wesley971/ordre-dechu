@@ -555,7 +555,7 @@ export const CHAPTERS: Chapter[] = [
 
       "Le Dragon ouvre les yeux. Ses écailles tombent par plaques ; sur celles qui restent, des signes gravés à la griffe, encore et encore, comme pour ne pas oublier. Il ne voit que des humains armés dans son antre, comme il y a trente ans.<br><br>" +
       say("Maelor", "Il n'est pas fou. Il croit qu'on vient le tuer.") + "<br>" +
-      say("Elwen", "Son feu s'est éteint, il ne crache plus que de la cendre. Garde tes flammes, Corvin : elles le nourrissent. La glace, peut-être..."),
+      say("Elwen", "Son feu s'est éteint, il ne crache plus que de la cendre."),
     ],
     enemies: ["vahn"],
   },
