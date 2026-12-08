@@ -185,6 +185,9 @@ Chaque fusion (PR) de `main` ajoute une ligne en bas de la période en cours. Le
 - 12 novembre : le plan du récit entre dans le dépôt : il dit dans quel ordre le joueur découvre l'histoire, et prévoit un village de départ, des haltes entre les combats, un marchand et de nouvelles rencontres ; la bible de l'univers est mise à jour, et rien ne change encore pour les joueurs (#57). Le repli n'est plus possible devant les Gau-Tik ni devant le Painkush : seul le combat de la Lisière le permet encore (#58).
 - 16 novembre : les documents d'histoire sont désormais tenus hors de ce dépôt, et la palette des personnages ne garde que les couleurs ; rien ne change pour les joueurs (#59).
 
+### Décembre 2026
+- 8 décembre : le feu, la glace et la foudre font maintenant des dégâts normaux à tous les ennemis : la foudre ne fait plus double dégât aux Gau-Tik, la glace ne fait plus double dégât au Dragon, et le feu ne le soigne plus ; avant le combat du Dragon, Elwen ne conseille plus d'éviter le feu ni d'essayer la glace (#61).
+
 ---
 
 ## Pour continuer cette page
