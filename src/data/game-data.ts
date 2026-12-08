@@ -91,9 +91,10 @@ interface AbilityBase {
   desc?: string;
   effect?: AbilityEffect; // son effet sur ses cibles, obligatoire pour les sorts, les objets et les capacités des ennemis (Spell, Item, EnemySkill)
   visual?: "ash"; // effet spécial dessiné en plus, pendant le sort (MAE-95) : la Nuée de cendre du Dragon
+  sound?: SoundName; // son de l'effet sur sa cible, à la place de celui de son élément (MAE-128 : la Nuée de cendre, sans élément)
 }
 export interface PhysicalAbility extends AbilityBase { kind: "physical"; power: number; pierce?: boolean }
-export interface MagicAbility    extends AbilityBase { kind: "magic"; power: number; element: ElementName }
+export interface MagicAbility    extends AbilityBase { kind: "magic"; power: number } // élément facultatif : seuls les sorts des héros le déclarent (Spell)
 export interface HealSpell       extends AbilityBase { kind: "heal"; power: number }
 export interface HealItem        extends AbilityBase { kind: "heal"; amount: number }
 export interface MpAbility       extends AbilityBase { kind: "mp"; amount: number }
@@ -103,8 +104,9 @@ export type HealAbility = HealSpell | HealItem;
 export type Ability = PhysicalAbility | MagicAbility | HealAbility | MpAbility | ReviveAbility | RunAbility;
 
 // Chaque sort, objet ou capacité d'ennemi déclare son effet en pixels (MAE-98) : sans lui, rien ne s'afficherait sur
-// ses cibles, sans aucune erreur. Un oubli ne compile pas
-type Spell = Ability & { mp: number; desc: string; effect: AbilityEffect };
+// ses cibles, sans aucune erreur. Un oubli ne compile pas. Un sort magique des héros déclare aussi son élément, que
+// la liste des techniques affiche (MAE-128)
+type Spell = Ability & { mp: number; desc: string; effect: AbilityEffect } & ({ kind: Exclude<Ability["kind"], "magic"> } | { kind: "magic"; element: ElementName });
 type Item = Ability & { desc: string; effect: AbilityEffect };
 type EnemySkill = Ability & { effect: AbilityEffect };
 
@@ -218,7 +220,7 @@ export type ItemId = keyof typeof ITEMS;
 export const ENEMY_SKILLS = {
   chains:     { name: "Chaînes",          kind: "physical", power: 1.6, target: "foe", effect: "chains" }, // Gau-Tik : un coup de fouet
   pillar:     { name: "Pilier",           kind: "physical", power: 1.6, target: "foe", effect: "pillar" }, // Painkush : un écrasement
-  ashCloud:   { name: "Nuée de cendre",   kind: "magic", power: 34, element: "fire", target: "all-foes", visual: "ash", effect: "cinder" },
+  ashCloud:   { name: "Nuée de cendre",   kind: "magic", power: 34, target: "all-foes", visual: "ash", effect: "cinder", sound: "ash" }, // sans élément (MAE-128)
   echoBlade:  { name: "Kardrov",          kind: "physical", power: 2, pierce: true, target: "foe", effect: "echo" }, // Vordrak à l'envers : la technique de Maelor, en miroir, dans l'or de l'écho
 } satisfies Record<string, EnemySkill>;
 export type EnemySkillId = keyof typeof ENEMY_SKILLS;
@@ -271,7 +273,6 @@ export const ENEMIES = {
     name: "Gau-Tik", image: "images/gautik.png", canvasWidth: 43, canvasHeight: 78,
     rig: { waist: 43, breath: 3.5, phase: 0 },
     maxHp: 260, atk: 24, def: 10, mag: 0, res: 4, spd: 6,
-    elements: { thunder: "weak" },
     skills: [{ skill: "chains", chance: 0.3 }],
     xp: 55, gil: 90, drop: { item: "potion", chance: 0.6 },
   },
@@ -296,7 +297,6 @@ export const ENEMIES = {
     rig: { waist: 48, breath: 4.4, phase: 0 },
     mouth: { x: 2, y: 25 }, // entre les mâchoires, au bout du museau (le Dragon regarde vers la gauche)
     maxHp: 1800, atk: 30, def: 14, mag: 26, res: 12, spd: 10,
-    elements: { ice: "weak", fire: "absorb" },
     pattern: ["attack", "attack", "ashCloud"],
     rage: { threshold: 0.5, pattern: ["ashCloud", "attack"], message: "Le Dragon entre en fureur !" },
     xp: 300, gil: 1000, drop: { item: "phoenix", chance: 1 },
@@ -555,7 +555,7 @@ export const CHAPTERS: Chapter[] = [
 
       "Le Dragon ouvre les yeux. Ses écailles tombent par plaques ; sur celles qui restent, des signes gravés à la griffe, encore et encore, comme pour ne pas oublier. Il ne voit que des humains armés dans son antre, comme il y a trente ans.<br><br>" +
       say("Maelor", "Il n'est pas fou. Il croit qu'on vient le tuer.") + "<br>" +
-      say("Elwen", "Son feu s'est éteint, il ne crache plus que de la cendre. Garde tes flammes, Corvin : elles le nourrissent. La glace, peut-être..."),
+      say("Elwen", "Son feu s'est éteint, il ne crache plus que de la cendre."),
     ],
     enemies: ["vahn"],
   },
