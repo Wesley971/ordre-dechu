@@ -169,6 +169,16 @@ describe("dégâts magiques", () => {
     expect(computeEffect(corvin(), SPELLS.fire, absorbing)).toEqual({ type: "heal", amount: BASE, absorbed: true });
   });
 
+  // MAE-128 : plus aucun ennemi du jeu n'a de faiblesse ni de résistance. Le mécanisme reste, testé plus haut
+  it.each(["gautik", "vahn"] as const)("frappent %s normalement, quel que soit l'élément", (id) => {
+    const { res } = makeEnemy(id);
+    for (const spell of [SPELLS.fire, SPELLS.ice, SPELLS.thunder]) {
+      scriptRandom(NEUTRAL);
+      expect(computeEffect(corvin(), spell, makeEnemy(id)), spell.name).toEqual({ type: "damage", amount: spell.power + 36 - res, weak: false });
+      vi.restoreAllMocks();
+    }
+  });
+
   it("frappent aussi quand un ennemi lance un souffle", () => {
     scriptRandom(NEUTRAL);
     // Nuée de cendre du Dragon : puissance 34 + Souffle 26 × 2 = 86, moins la Résistance 6 de Maelor

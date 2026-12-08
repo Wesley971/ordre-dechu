@@ -271,7 +271,6 @@ export const ENEMIES = {
     name: "Gau-Tik", image: "images/gautik.png", canvasWidth: 43, canvasHeight: 78,
     rig: { waist: 43, breath: 3.5, phase: 0 },
     maxHp: 260, atk: 24, def: 10, mag: 0, res: 4, spd: 6,
-    elements: { thunder: "weak" },
     skills: [{ skill: "chains", chance: 0.3 }],
     xp: 55, gil: 90, drop: { item: "potion", chance: 0.6 },
   },
@@ -296,7 +295,6 @@ export const ENEMIES = {
     rig: { waist: 48, breath: 4.4, phase: 0 },
     mouth: { x: 2, y: 25 }, // entre les mâchoires, au bout du museau (le Dragon regarde vers la gauche)
     maxHp: 1800, atk: 30, def: 14, mag: 26, res: 12, spd: 10,
-    elements: { ice: "weak", fire: "absorb" },
     pattern: ["attack", "attack", "ashCloud"],
     rage: { threshold: 0.5, pattern: ["ashCloud", "attack"], message: "Le Dragon entre en fureur !" },
     xp: 300, gil: 1000, drop: { item: "phoenix", chance: 1 },
