@@ -187,6 +187,7 @@ Chaque fusion (PR) de `main` ajoute une ligne en bas de la période en cours. Le
 
 ### Décembre 2026
 - 8 décembre : le feu, la glace et la foudre font maintenant des dégâts normaux à tous les ennemis : la foudre ne fait plus double dégât aux Gau-Tik, la glace ne fait plus double dégât au Dragon, et le feu ne le soigne plus ; avant le combat du Dragon, Elwen ne conseille plus d'éviter le feu ni d'essayer la glace (#61). L'œil du Dragon passe de 1 à 4 pixels, pour se voir à sa taille de boss (#63).
+- 9 décembre : le README devient une présentation courte du jeu, avec une capture d'un combat, le lien pour jouer et la façon de lancer le projet (#65).
 
 ---
 
