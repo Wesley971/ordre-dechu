@@ -19,6 +19,7 @@ Chaque image, police, musique ou son du jeu est listé ici, avec son origine et 
 | `public/fonts/` : IM Fell English, IM Fell English SC, Cinzel Decorative, DotGothic16 | Tiers | Autorisé par la SIL Open Font License 1.1 |
 | `public/audio/*.mp3` (9 musiques) | Otto Halmén, HitCtrl, Matthew Pablo, Yubatake, Tausdei, Kevin MacLeod | Autorisé par les licences CC-BY 3.0 et CC BY 4.0 |
 | Sons | Synthétisés par le code | Oui, propriété du projet |
+| `docs/images/battle-chapter-1.png` | Capture d'écran du jeu pour le README (MAE-135) | Comme les images, polices et interface qu'elle montre |
 
 ## Images générées par IA
 
@@ -125,6 +126,10 @@ Conditions de Google et d'OpenAI : voir « Conditions des outils » plus haut.
 | `public/images/cursor-hand.ico` | Curseur sur ce qui se clique | Généré avec ChatGPT (OpenAI) |
 
 Générés par Wesley avec ChatGPT en 2025, ajoutés au dépôt le 03/05/2025 (commit `cade374`) ; `cursor.ico` s'appelait alors `cursor-rpg.ico`.
+
+### Capture du README
+
+`docs/images/battle-chapter-1.png` est une capture d'écran du jeu, prise le 09/12/2026 dans un navigateur, pendant un combat du chapitre I (MAE-135). Elle ne contient aucune nouvelle image : seulement le décor de la Lisière, les héros, les Sankri, l'interface et les polices listés sur cette page, avec leurs origines et leurs licences.
 
 ## Créé pour le jeu
 
