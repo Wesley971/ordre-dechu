@@ -1,98 +1,49 @@
-# ⚔️ L'Ordre Déchu - Projet TypeScript
+# L'Ordre Déchu
 
-Bienvenue dans **L'Ordre Déchu**, mon RPG développé en pur **HTML / CSS / TypeScript**, dans l'esprit des **Final Fantasy à l'ancienne** (jauges ATB, menus de commande, Souffle et objets), habillé de couleurs sombres et dorées.
-Ce projet est né d'une passion pour les jeux vidéo et d'une volonté d'apprendre par la pratique, sans framework ni moteur de jeu.
+Un RPG au tour par tour en sept chapitres, avec un combat ATB à l'ancienne, du pixel art et des couleurs de nuit et d'or. Il se joue directement dans le navigateur, sur ordinateur comme sur téléphone.
 
-Il met en scène *Maelor*, qui porte le blason d'un ordre de chevaliers effacé des mémoires, accompagné de *Corvin* le veilleur et d'*Elwen* la Source, dans une aventure sombre en sept chapitres. Personne ne l'a choisi : il a choisi de venir.
+C'est mon projet personnel pour apprendre par la pratique : tout est codé à la main en TypeScript, sans moteur de jeu.
 
-## 🎮 Fonctionnalités actuelles
+![Un combat du chapitre I : Maelor, Corvin et Elwen face à deux Sankri, dans la forêt au clair de lune](docs/images/battle-chapter-1.png)
 
-* **Groupe de 3 héros** aux rôles distincts : Maelor (chevalier déchu), Corvin (veilleur), Elwen (Source)
-* **Combat ATB** (Active Time Battle) : chaque combattant a une jauge qui se remplit selon sa vitesse ; les ennemis n'attendent pas
-* Mode **Attente** : le temps du combat s'arrête dès qu'un héros choisit son action, au menu, dans un sous-menu ou en ciblage (réglable dans `src/config.ts`)
-* Menu de commandes façon FF : **Frapper**, **Gestes / Lanterne / Source** (les techniques de chaque héros), **Besace**, **Garde**, **Repli**
-* **Techniques et PS** (points de Souffle) : les gestes de Maelor (Vordrak, Édrag), la lanterne de Corvin (Mèche, Nuit blanche, Tocsin, Soufre) et la Source d'Elwen (Nios, Aurésor, Liéver) ; l'élément s'affiche dans la liste
-* **Besace** partagée : Sève, Encens, Larme dorée
-* Coups critiques, attaques ratées, héros **éteints** et ranimés
-* **Boss** avec phase de fureur sous 50 % de PV
-* **Écran de victoire** : XP, Couronnes, objets trouvés, montées de niveau, nouveaux souffles appris
-* Chiffres de dégâts rebondissants, un effet en pixels pour chaque capacité des héros et chaque objet (l'entaille de Frapper, la double entaille et le balayage de Maelor, la flamme bleue, le givre, la foudre et l'explosion de Corvin, la lumière d'or d'Elwen, les gouttes, la fumée et la larme d'or des objets), et pour chaque capacité des ennemis (les chaînes qui cinglent, le pilier qui écrase, la double entaille dorée de l'écho, les braises de la Nuée de cendre), un héros touché qui rougeoie comme une braise et un ennemi touché qui pâlit d'un éclair, héros qui s'avancent pour agir
-* Dialogues avec **texte qui s'écrit lettre par lettre**
-* **Fragments de mémoire** : le blason de Maelor révèle, chapitre après chapitre, le passé de l'Ordre et son lien avec les dragons
-* **Choix** : prendre ou refuser le pouvoir du Cœur d'Aure-Hin, puis épargner ou achever le Dragon vaincu ; quatre fins différentes
-* **Bruitages 8-bit** générés en direct avec la Web Audio API, et **musiques d'ambiance** libres (une par lieu, CC-BY), bouton pour couper le son
-* Jouable au **clavier**, à la **souris / au doigt**, et à la **manette** (API Gamepad : Xbox, PlayStation…)
-* **Défaite** avec possibilité de réessayer le chapitre en cours
-* Toutes les valeurs de gameplay centralisées dans `src/config.ts` et `src/data/game-data.ts`
+**[Jouer à L'Ordre Déchu](https://wesley971.github.io/ordre-dechu/)**
 
-## 🕹️ Commandes
+## Le jeu
+
+- **Trois héros** aux rôles bien distincts : Maelor le chevalier, Corvin le veilleur et Elwen la Source, chacun avec ses techniques.
+- **Un combat ATB** : chaque combattant a une jauge qui se remplit selon sa vitesse. Pas de panique, le temps s'arrête tant que tu choisis ton action.
+- **Des choix** qui mènent à quatre fins différentes.
+- **Un décor peint en relief** pour le premier chapitre, avec des sprites pixel art animés et un effet pour chaque technique et chaque objet.
+- **Des musiques d'ambiance** et des bruitages 8-bit, avec un bouton pour couper le son.
+- **Une sauvegarde automatique** au début de chaque chapitre, pour reprendre où tu en étais.
+
+## Commandes
 
 | Action | Clavier | Manette | Souris / tactile |
 |---|---|---|---|
 | Se déplacer dans les menus | Flèches | Croix directionnelle / stick gauche | Survol |
+| Choisir une entrée du menu de combat | 1 à 9 | | Clic |
 | Valider | Entrée, Espace, Z | A | Clic |
-| Revenir | Échap, Retour arrière, X | B | « ◀ Retour » |
-| Changer de héros prêt | Échap sur le menu principal | B | — |
-| Changer de camp en visant | ← ennemis · → alliés | Croix directionnelle | Clic sur la cible |
+| Revenir | Échap, Retour arrière, X | B | « Retour » |
+| Passer au héros prêt suivant | Échap sur le menu principal | B | |
+| Changer de cible | Flèches | Croix directionnelle | Clic sur la cible |
+| Frapper un ennemi tout de suite | | | Clic sur l'ennemi (ordinateur) |
 
-## 🗂️ Architecture des fichiers
+## Technique
 
-Chaque fichier TypeScript est un module ES qui importe explicitement ce qu'il utilise. Les types sont déclarés à côté du code qui les produit.
+TypeScript strict en modules ES, [Vite](https://vite.dev/) pour le développement et le build, [Three.js](https://threejs.org/) pour les décors peints, [Vitest](https://vitest.dev/) pour les tests et [ESLint](https://eslint.org/) pour la vérification du code.
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | Structure HTML du jeu, IDs utilisés par le code |
-| `src/main.ts` | Point d'entrée : mode test, affichage DOM, puis lancement de la partie |
-| `src/game-view.ts` | Contrat entre la logique du jeu et son affichage (`GameView`) |
-| `src/config.ts` | Constantes de gameplay (vitesse ATB, dégâts, XP par niveau) et toutes les durées |
-| `src/data/game-data.ts` | Héros, souffles, objets, ennemis, chapitres, textes + objet `GameState` |
-| `src/data/decors.ts` | Décors peints en 2,5D : images, relief, places des personnages et ambiance de chaque lieu |
-| `src/scene/` | Scène peinte en 2,5D (Three.js) : cadrage, relief, brume, lucioles, sprites nets et leurs poses ; `battle-stage.ts` la branche sur le combat des chapitres qui ont un décor (le chapitre I aujourd'hui) |
-| `src/dev/` | Outils de test en local : mode test, page de contrôle de la scène, aperçu des animations, compteur d'images/s, vue muette, combats sans navigateur, tests Vitest |
-| `src/party/heroes.ts` | Création des héros, XP, montées de niveau, récompenses |
-| `src/battle/battle.ts` | Moteur de combat : calculs purs (dégâts, soins, ciblage) et boucle ATB |
-| `src/story/game-flow.ts` | Déroulement de la partie : titre, chapitres, victoire, défaite |
-| `src/ui/dom-view.ts` | Implémentation du contrat sur la page : relie la logique à la page, aux sons, aux contrôles et à la scène du chapitre (DOM ou peinte) |
-| `src/ui/stage.ts` | La partie « scène » de l'affichage (combattants, poses, animations) : contrat `Stage` et sa version DOM |
-| `src/ui/sprite-frames.ts` | Image d'un combattant dans une pose, composée à partir de son PNG : chaque pixel affiché est un pixel du PNG |
-| `src/ui/sprite-motion.ts` | Animations des combattants en code : poses de fond, gestes, durées, mouvement réduit |
-| `src/ui/animated-sprite.ts` | Un combattant animé dans un canvas, partagé par les deux scènes (DOM et peinte) |
-| `src/ui/battle-fx.ts` | Effets du combat en pixel art, calculés sans DOM : les effets spéciaux et les effets des capacités |
-| `src/ui/fx-layer.ts` | La couche où ces effets sont dessinés, en pixels de sprite, dans les deux scènes |
-| `src/ui/reduced-motion.ts` | Le réglage « mouvement réduit », lu à un seul endroit |
-| `src/ui/tints.ts` | Teintes passagères des combattants (l'or, la mort, le coup reçu), définies une seule fois |
-| `src/ui/view.ts` | Affichage DOM : écrans, fenêtres, menus, bandeau, chiffres de dégâts |
-| `src/ui/battle-menu.ts` | Menus de commande et sélection des cibles ; rend l'ordre du joueur à la logique |
-| `src/ui/dialog.ts` | Fenêtre de dialogue avec effet machine à écrire, et questions à choix |
-| `src/ui/pick-option.ts` | Petit menu de choix (titre, dialogues) |
-| `src/audio/sfx.ts` | Bruitages 8-bit (Web Audio API) |
-| `src/audio/music.ts` | Musiques d'ambiance : une piste par lieu, boucle et fondus |
-| `src/input/input.ts` | Clavier et manette traduits en actions (`up`, `confirm`, `cancel`…) |
-| `src/styles/design-system.css` | Design System : tokens CSS (couleurs, typographie, espacements) et styles de base |
-| `src/styles/style.css` | Mise en page, fenêtres, sprites et leurs couleurs, animations de l'interface |
-| `public/images/` | Images, copiées telles quelles dans le build |
-| `public/audio/` | Musiques (MP3 96 kbps), chargées seulement quand elles servent |
-| `public/licenses/` | Texte des licences à publier avec le jeu (Three.js) |
-| `vite.config.ts` | Configuration de Vite (`base` de GitHub Pages) et de Vitest (`test.css` : un test peut lire la feuille de style comme du texte) |
-| `tsconfig.json` | Configuration de TypeScript (mode strict) |
-| `eslint.config.js` | Règles d'ESLint, dont la séparation entre logique et affichage |
-| `.nvmrc` | Version de Node, la même sur le PC et sur GitHub |
-| `.github/workflows/ci.yml` | Lint, types, tests, combats sans navigateur et build à chaque push et à chaque pull request |
-| `.github/workflows/deploy.yml` | Mêmes contrôles, build et publication sur GitHub Pages à chaque push sur `main` |
+Quelques choix dont je suis content :
 
-## 🛠️ Technologies utilisées
+- **La logique ne connaît pas l'écran.** Les règles du combat et l'histoire ne touchent jamais à la page : elles passent par un contrat d'affichage. La même partie peut donc se jouer dans le navigateur ou sous Node, avec une vue muette.
+- **Des combats joués par la machine.** Les tests vérifient les règles (dégâts, critiques, jauges), et `npm run check:battle` joue un combat complet de chaque chapitre sans navigateur.
+- **Rien ne part en ligne sans contrôle.** À chaque push, GitHub Actions lance le lint, les types, les tests, les combats et le build. Si un contrôle échoue, le site n'est pas publié.
+- **Un décor peint chargé à la demande.** Three.js n'arrive qu'au début d'un chapitre qui a un décor. Sans WebGL, le jeu se replie sur un affichage classique.
+- **Du vrai pixel art.** Les sprites sont animés en code, sans lissage : chaque pixel affiché vient de l'image d'origine. Les effets sont dessinés pixel par pixel.
 
-* HTML (structure du jeu)
-* CSS (style, ambiance RPG, animations)
-* TypeScript strict en modules ES (logique de combat, DOM, interactivité, narration)
-* [Vite](https://vite.dev/) (serveur de développement et build)
-* [Three.js](https://threejs.org/) (scène peinte en 2,5D, chargée seulement au début d'un chapitre qui a un décor)
-* [Vitest](https://vitest.dev/) (tests des règles du combat, outil de développement non publié avec le jeu)
-* [ESLint](https://eslint.org/) et [typescript-eslint](https://typescript-eslint.io/) (vérification du code, outils de développement non publiés avec le jeu)
+## Lancer le projet
 
-## 🚀 Lancer le jeu
-
-Il faut [Node.js](https://nodejs.org/), dans la version indiquée par `.nvmrc`. Le jeu ne s'ouvre plus d'un double-clic sur `index.html` : les navigateurs bloquent les modules ES en `file://`.
+Il faut [Node.js](https://nodejs.org/), dans la version indiquée par `.nvmrc`.
 
 ```bash
 git clone https://github.com/Wesley971/ordre-dechu.git
@@ -101,69 +52,21 @@ npm install
 npm run dev
 ```
 
-Puis ouvre l'adresse affichée (`http://localhost:5173/ordre-dechu/`) et choisis « Nouvelle partie ».
+Puis ouvre `http://localhost:5173/ordre-dechu/` et choisis « Nouvelle partie ». Le jeu ne s'ouvre pas d'un double-clic sur `index.html` : les navigateurs bloquent les modules ES en `file://`.
 
-Le chapitre I se joue dans la scène peinte en 2,5D (WebGL, chargée à ce moment-là) ; si le navigateur n'a pas WebGL, le jeu se replie sur l'affichage DOM, comme pour les autres chapitres.
-
-Pour tester la version de production : `npm run build`, puis `npm run preview`.
-
-Pour vérifier le code : `npm run lint`. Pour vérifier les types : `npm run typecheck` (Vite compile le TypeScript sans le vérifier).
-
-Pour lancer les tests des règles du combat : `npm test`. Pour jouer un combat de chaque chapitre sans navigateur : `npm run check:battle`.
-
-Ou teste directement la démo ici :
-🔗 [https://wesley971.github.io/ordre-dechu/](https://wesley971.github.io/ordre-dechu/)
-
-## 🔧 Conventions du code
-
-Le code a d'abord été refactorisé en 5 chantiers (extraction de fonctions, état centralisé, logique pure séparée du DOM, `addEventListener` au lieu des `onclick`, constantes dans `config.ts`). Ces principes sont restés et s'appliquent partout :
-
-| Règle | Exemple |
+| Commande | Rôle |
 |---|---|
-| **Identifiants en anglais**, textes affichés et commentaires en français | `SPELLS.fire` s'affiche « Mèche », `ENEMIES.gautik` s'affiche « Gau-Tik » |
-| **Logique séparée de l'affichage** | `battle.ts` et `game-flow.ts` ne connaissent que l'interface `GameView` ; `dom-view.ts` l'implémente sur la page |
-| **Un objet par module qui garde un état**, nommé en PascalCase | `GameState`, `Battle`, `Menu`, `Dialog`, `Input`, `Sfx` |
-| **Réglages dans `config.ts`, contenu dans `game-data.ts`** | `CONFIG.timing.death`, `CONFIG.damage.critChance`, `ENEMIES.vahn` |
-| **Couleurs de l'interface via les tokens** (seuls l'éclair du début de combat, le voile doré de la ligne d'un héros (son tour, son nouveau niveau) et les ombres ont leurs propres valeurs ; les effets en pixels suivent la palette des personnages) | `var(--gold-bright)`, `var(--state-heal)` |
-| **Fichiers et images en kebab-case anglais**, rangés par domaine sous `src/` ; l'image d'un héros porte son id | `src/ui/battle-menu.ts`, `images/maelor.png` |
+| `npm run build` | Build de production dans `dist/` |
+| `npm run preview` | Servir le build comme sur GitHub Pages |
+| `npm run lint` | Vérifier le code |
+| `npm run typecheck` | Vérifier les types |
+| `npm test` | Lancer les tests des règles du combat |
+| `npm run check:battle` | Jouer un combat de chaque chapitre sans navigateur |
 
-## 🎨 Design System
+## Crédits et documentation
 
-Tout le jeu (écran titre, combat, dialogues) repose sur un seul Design System, défini dans `src/styles/design-system.css` :
+L'origine de chaque image, police et son est listée dans [`CREDITS.md`](CREDITS.md). Les images des héros ont été générées avec Gemini (Google), réduites en pixel art par un script, puis retouchées pixel par pixel.
 
-* **Polices**, hébergées dans `public/fonts/` : IM Fell English et IM Fell English SC pour le combat et les dialogues ; Cinzel Decorative et DotGothic16 pour l'écran titre
-* **Palette** : nuit bleue, ors vieillis et texte parchemin ; des couleurs d'état réservées au combat (PV, PS, soins, faiblesses, héros éteint)
-* **Pas de fenêtre en combat** : le texte se pose sur le décor, protégé par une plaque d'ombre (`.hud-plate`) ou une bande d'ombre (`#dialog`). Seul l'écran titre garde sa fenêtre `.window`
-* **Marques** : un bouton de rose devant l'option choisie, une marque ▼ sur le héros qui a la main et sur la cible ; la main dorée `images/hand.svg` reste à l'écran titre
-* **Tokens CSS** : couleurs, typographie, espacements, curseurs de souris exposés comme variables `--var`
-* **Composants** : `.hud-plate`, `.od-hero`, `.od-foe`, `.od-boss`, `.od-bar`, `.menu` / `.menu-item`, `.sprite` (et `.actor-anchor`, son équivalent posé sur la scène peinte), `.popup`
+L'histoire du projet, fusion après fusion, est dans la [chronique](docs/historique.md).
 
-## 🎯 Objectif pédagogique
-
-Ce projet m'a permis de progresser concrètement en :
-
-* Logique JavaScript (fonctions, conditions, timers...)
-* Structuration d'un mini jeu sans framework
-* Expérience utilisateur interactive et fluide
-* Création de contenu narratif intégré au gameplay
-
-## ✨ À venir (Roadmap)
-
-* Marchand entre les chapitres pour dépenser les Couronnes (Sève, équipement)
-* Équipement (armes, armures) et statuts (poison, sommeil…)
-* Sauvegarde dans le navigateur
-* Carte d'exploration avec combats placés et rencontres optionnelles
-
-## 📚 Documentation
-
-* [Chronique du projet](docs/historique.md)
-
-## 📜 Crédits
-
-L'origine de chaque image, police et son est listée dans [`CREDITS.md`](CREDITS.md). Les images des héros ont été générées avec Gemini (Google), réduites en pixel art par un script, puis retouchées pixel par pixel sur mes choix.
-
-## 🤝 Contribuer
-
-Ce projet est un **exercice d'apprentissage personnel**, mais si tu veux contribuer, proposer des idées ou t'en inspirer, n'hésite pas !
-
-Merci de ton passage, et bonne aventure dans les terres du Val Ténébreux ⚔️
+Merci de ton passage, et bonne aventure dans le Val Ténébreux.
