@@ -70,3 +70,5 @@ L'origine de chaque image, police et son est listée dans [`CREDITS.md`](CREDITS
 L'histoire du projet, fusion après fusion, est dans la [chronique](docs/historique.md).
 
 Merci de ton passage, et bonne aventure dans le Val Ténébreux.
+
+© 2026 Wesley Abdoul. Tous droits réservés.
